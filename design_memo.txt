@@ -1,0 +1,7 @@
+memo
+
+I used a hash table because the main job of this contact system is to find a phone number when someone types a name. My hash function uses ord() to turn each character in the name into a number. It combines those numbers and uses the remainder after dividing by the table size to choose an index. When names are spread well across the table and the chains stay short, a search usually checks only a few nodes. Since my table has a fixed size, adding many contacts can make the chains longer and slow down searches.
+
+I handled collisions with separate chaining. Each index stores the first node of a linked list or holds None if the index is empty. Amy and May land at the same index in my ten-slot example. Both contacts can stay in that spot because each has its own node. When I insert a contact, the method checks the chain for the same name. If it finds the name, it updates the phone number in the existing contact. Otherwise, it adds a new node at the end of the chain.
+
+An engineer might choose a hash table when exact searches by a key are the most common task, such as finding a phone number by name. A plain list can work well for a small collection or when the order of entries matters. A balanced search tree is useful when the program also needs to show contacts alphabetically or find names within a range.
